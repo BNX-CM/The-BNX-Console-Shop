@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The BNX Console Shop</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a class="nav-link active" href="#landing" data-page="landing">Home</a>
+      <a class="nav-link" href="#listings" data-page="listings">Listings</a>
+      <a class="nav-link" href="#contact" data-page="contact">Contact</a>
+    </nav>
+
+    <a class="brand" href="#landing" aria-label="The BNX Console Shop home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span class="brand-name">THE BNX<br>CONSOLE SHOP</span>
+    </a>
+
+    <div class="header-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Appearance">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
+      </button>
+      <button class="icon-button basket-button" id="basket-toggle" type="button" aria-label="Open basket" title="Basket">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L20.5 8H7M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+        <span class="basket-count" id="basket-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page active" id="landing" aria-labelledby="landing-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Custom console specialists</p>
+          <h1 id="landing-title">Built to play.<br><span>Tuned to last.</span></h1>
+          <p class="intro-text" id="shop-description">Add a short paragraph about the console work you do, the models you specialise in, and what makes each build yours.</p>
+          <div class="hero-actions">
+            <button class="primary-button" type="button" data-page="listings">View listings</button>
+            <button class="text-button" type="button" data-page="contact">Get in touch <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <div class="hero-gallery" aria-label="Previous console builds">
+          <div class="gallery-main">
+            <div class="console-placeholder">
+              <div class="console-top"></div>
+              <div class="console-side"></div>
+              <div class="console-disc"></div>
+            </div>
+            <span>Console build 01</span>
+          </div>
+          <div class="gallery-side">
+            <div class="gallery-card">
+              <div class="controller-placeholder"><span></span><span></span></div>
+            </div>
+            <div class="gallery-card gallery-card-blue">
+              <span class="detail-mark">BNX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-strip">
+        <div><strong>01</strong><span>Modded builds</span></div>
+        <div><strong>02</strong><span>Tested hardware</span></div>
+        <div><strong>03</strong><span>Made to order</span></div>
+      </div>
+    </section>
+
+    <section class="page" id="listings" aria-labelledby="listings-title">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Available builds</p>
+          <h1 id="listings-title">Console listings</h1>
+        </div>
+        <div class="filter-control" role="group" aria-label="Filter listings">
+          <button class="filter-button active" type="button" data-filter="all">All</button>
+          <button class="filter-button" type="button" data-filter="360">Xbox 360</button>
+        </div>
+      </div>
+
+      <div class="listings-grid">
+        <article class="listing-card" data-category="360">
+          <button class="listing-open" type="button" aria-label="View Midnight 360 details">
+            <div class="listing-image midnight"><div class="mini-console"><span></span></div></div>
+            <div class="listing-content">
+              <div class="listing-meta"><span>Xbox 360</span><span>In stock</span></div>
+              <h2>Midnight 360</h2>
+              <p>250 GB · RGH 3 · Custom enclosure</p>
+              <div class="listing-footer"><strong>£299.00</strong><span>View build →</span></div>
+            </div>
+          </button>
+        </article>
+
+        <article class="listing-card" data-category="360">
+          <button class="listing-open" type="button" aria-label="View Glacier 360 details">
+            <div class="listing-image glacier"><div class="mini-console"><span></span></div></div>
+            <div class="listing-content">
+              <div class="listing-meta"><span>Xbox 360</span><span>In stock</span></div>
+              <h2>Glacier 360</h2>
+              <p>500 GB · RGH 3 · Aurora lighting</p>
+              <div class="listing-footer"><strong>£349.00</strong><span>View build →</span></div>
+            </div>
+          </button>
+        </article>
+
+        <article class="listing-card" data-category="360">
+          <button class="listing-open" type="button" aria-label="View Classic 360 details">
+            <div class="listing-image classic"><div class="mini-console"><span></span></div></div>
+            <div class="listing-content">
+              <div class="listing-meta"><span>Xbox 360</span><span>Made to order</span></div>
+              <h2>Classic 360</h2>
+              <p>250 GB · Standard mod · Original finish</p>
+              <div class="listing-footer"><strong>£279.00</strong><span>View build →</span></div>
+            </div>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="contact" aria-labelledby="contact-title">
+      <div class="contact-layout">
+        <div class="contact-copy">
+          <p class="eyebrow">Start a conversation</p>
+          <h1 id="contact-title">Let’s talk<br>consoles.</h1>
+          <p>For custom builds, questions, or general enquiries, use the demo form or reach out through the links below.</p>
+        </div>
+
+        <div class="contact-panel">
+          <a class="contact-link" href="#" id="discord-link">
+            <div class="contact-icon">D</div>
+            <div><span>Discord</span><strong>Server link coming soon</strong></div>
+            <span aria-hidden="true">→</span>
+          </a>
+          <button class="contact-link" id="email-copy" type="button">
+            <div class="contact-icon">@</div>
+            <div><span>Email</span><strong id="email-address">Add email address here</strong></div>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <form class="contact-form" id="contact-form">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" placeholder="Your name" required>
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="4" placeholder="Tell us about your build" required></textarea>
+            <button class="primary-button" type="submit">Send enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="basket-drawer" id="basket-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Your basket</h2>
+      <button class="icon-button" id="basket-close" type="button" aria-label="Close basket">×</button>
+    </div>
+    <div class="basket-items" id="basket-items">
+      <p class="basket-empty">Your basket is empty.</p>
+    </div>
+    <button class="checkout-button" id="checkout-button" type="button">Demo checkout</button>
+  </aside>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <dialog class="listing-dialog" id="listing-dialog">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Close listing">×</button>
+    <div class="dialog-grid">
+      <div class="dialog-image" id="dialog-image"><div class="mini-console"><span></span></div></div>
+      <div class="dialog-details">
+        <p class="eyebrow">Xbox 360 build</p>
+        <h2 id="dialog-name">Midnight 360</h2>
+        <p id="dialog-specs">250 GB · RGH 3 · Custom enclosure</p>
+        <strong class="dialog-price" id="dialog-price">£299.00</strong>
+        <button class="primary-button" id="add-to-basket" type="button">Add to basket</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
