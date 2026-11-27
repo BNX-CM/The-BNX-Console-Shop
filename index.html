@@ -24,6 +24,9 @@
       <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Appearance">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
       </button>
+      <button class="icon-button" id="management-toggle" type="button" aria-label="Open shop settings" title="Shop settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1A1.7 1.7 0 0 0 4.2 12H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
+      </button>
       <button class="icon-button basket-button" id="basket-toggle" type="button" aria-label="Open basket" title="Basket">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L20.5 8H7M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
         <span class="basket-count" id="basket-count">0</span>
@@ -46,19 +49,15 @@
 
         <div class="hero-gallery" aria-label="Previous console builds">
           <div class="gallery-main">
-            <div class="console-placeholder">
-              <div class="console-top"></div>
-              <div class="console-side"></div>
-              <div class="console-disc"></div>
-            </div>
+            <img class="gallery-photo" data-photo-slot="gallery-1" src="images/consoles/1.webp" alt="Xbox 360 console build with blue internal lighting">
             <span>Console build 01</span>
           </div>
           <div class="gallery-side">
             <div class="gallery-card">
-              <div class="controller-placeholder"><span></span><span></span></div>
+              <img class="gallery-photo" data-photo-slot="gallery-2" src="images/consoles/2.webp" alt="Xbox 360 build with red and blue internal lighting">
             </div>
             <div class="gallery-card gallery-card-blue">
-              <span class="detail-mark">BNX</span>
+              <img class="gallery-photo" data-photo-slot="gallery-3" src="images/consoles/3.webp" alt="Close-up of a blue illuminated Xbox 360 ring">
             </div>
           </div>
         </div>
@@ -84,9 +83,9 @@
       </div>
 
       <div class="listings-grid">
-        <article class="listing-card" data-category="360">
+        <article class="listing-card" data-category="360" data-product-id="midnight">
           <button class="listing-open" type="button" aria-label="View Midnight 360 details">
-            <div class="listing-image midnight"><div class="mini-console"><span></span></div></div>
+            <div class="listing-image midnight"><div class="mini-console"><span></span></div><img class="listing-photo" data-photo-slot="listing-midnight" alt="Midnight 360 console"></div>
             <div class="listing-content">
               <div class="listing-meta"><span>Xbox 360</span><span>In stock</span></div>
               <h2>Midnight 360</h2>
@@ -96,9 +95,9 @@
           </button>
         </article>
 
-        <article class="listing-card" data-category="360">
+        <article class="listing-card" data-category="360" data-product-id="glacier">
           <button class="listing-open" type="button" aria-label="View Glacier 360 details">
-            <div class="listing-image glacier"><div class="mini-console"><span></span></div></div>
+            <div class="listing-image glacier"><div class="mini-console"><span></span></div><img class="listing-photo" data-photo-slot="listing-glacier" alt="Glacier 360 console"></div>
             <div class="listing-content">
               <div class="listing-meta"><span>Xbox 360</span><span>In stock</span></div>
               <h2>Glacier 360</h2>
@@ -108,9 +107,9 @@
           </button>
         </article>
 
-        <article class="listing-card" data-category="360">
+        <article class="listing-card" data-category="360" data-product-id="classic">
           <button class="listing-open" type="button" aria-label="View Classic 360 details">
-            <div class="listing-image classic"><div class="mini-console"><span></span></div></div>
+            <div class="listing-image classic"><div class="mini-console"><span></span></div><img class="listing-photo" data-photo-slot="listing-classic" alt="Classic 360 console"></div>
             <div class="listing-content">
               <div class="listing-meta"><span>Xbox 360</span><span>Made to order</span></div>
               <h2>Classic 360</h2>
@@ -131,10 +130,10 @@
         </div>
 
         <div class="contact-panel">
-          <a class="contact-link" href="#" id="discord-link">
+          <a class="contact-link" href="https://discord.gg/ggVMQWKyCC" id="discord-link" target="_blank" rel="noopener noreferrer">
             <div class="contact-icon">D</div>
-            <div><span>Discord</span><strong>Server link coming soon</strong></div>
-            <span aria-hidden="true">→</span>
+            <div><span>Discord</span><strong>Join the BNX Console Shop server</strong></div>
+            <span aria-hidden="true">↗</span>
           </a>
           <button class="contact-link" id="email-copy" type="button">
             <div class="contact-icon">@</div>
@@ -164,6 +163,40 @@
     <button class="checkout-button" id="checkout-button" type="button">Demo checkout</button>
   </aside>
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <dialog class="management-dialog" id="management-dialog" aria-labelledby="management-title">
+    <button class="dialog-close" id="management-close" type="button" aria-label="Close shop settings">×</button>
+    <div class="management-content">
+      <p class="eyebrow">Shop settings</p>
+      <h2 id="management-title">Manage your listings</h2>
+      <section class="management-section" aria-labelledby="price-settings-title">
+        <h3 id="price-settings-title">Console prices</h3>
+        <div class="price-settings">
+          <label for="price-midnight">Midnight 360</label>
+          <div class="price-input-wrap"><span>£</span><input id="price-midnight" type="number" min="0" step="0.01" value="299.00" data-price-for="midnight"></div>
+          <label for="price-glacier">Glacier 360</label>
+          <div class="price-input-wrap"><span>£</span><input id="price-glacier" type="number" min="0" step="0.01" value="349.00" data-price-for="glacier"></div>
+          <label for="price-classic">Classic 360</label>
+          <div class="price-input-wrap"><span>£</span><input id="price-classic" type="number" min="0" step="0.01" value="279.00" data-price-for="classic"></div>
+        </div>
+      </section>
+      <section class="management-section" aria-labelledby="photo-settings-title">
+        <h3 id="photo-settings-title">Import a photo</h3>
+        <label class="photo-target-label" for="photo-target">Show the photo in</label>
+        <select id="photo-target">
+          <option value="gallery-1">Landing page · Console build 01</option>
+          <option value="gallery-2">Landing page · Console build 02</option>
+          <option value="gallery-3">Landing page · Console build 03</option>
+          <option value="listing-midnight">Listing · Midnight 360</option>
+          <option value="listing-glacier">Listing · Glacier 360</option>
+          <option value="listing-classic">Listing · Classic 360</option>
+        </select>
+        <label class="photo-file-label" for="photo-file">Choose image</label>
+        <input id="photo-file" type="file" accept="image/*">
+        <p class="management-note" id="photo-file-name">Images and price changes are saved in this browser only.</p>
+      </section>
+    </div>
+  </dialog>
 
   <dialog class="listing-dialog" id="listing-dialog">
     <button class="dialog-close" id="dialog-close" type="button" aria-label="Close listing">×</button>

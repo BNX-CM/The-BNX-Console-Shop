@@ -10,6 +10,7 @@ const basketCount = document.getElementById('basket-count');
 const basketItems = document.getElementById('basket-items');
 const toast = document.getElementById('toast');
 const listingDialog = document.getElementById('listing-dialog');
+const managementDialog = document.getElementById('management-dialog');
 
 function showPage(pageId) {
   pages.forEach((page) => page.classList.toggle('active', page.id === pageId));
@@ -46,6 +47,12 @@ themeToggle.addEventListener('click', () => {
 });
 updateThemeButton();
 
+document.getElementById('management-toggle').addEventListener('click', () => managementDialog.showModal());
+document.getElementById('management-close').addEventListener('click', () => managementDialog.close());
+managementDialog.addEventListener('click', (event) => {
+  if (event.target === managementDialog) managementDialog.close();
+});
+
 function openBasket() {
   basketDrawer.classList.add('open');
   drawerBackdrop.classList.add('open');
@@ -69,6 +76,104 @@ function showToast(message) {
   toast.classList.add('show');
   window.setTimeout(() => toast.classList.remove('show'), 2200);
 }
+
+const priceInputs = document.querySelectorAll('[data-price-for]');
+let savedPrices = {};
+try {
+  savedPrices = JSON.parse(localStorage.getItem('bnx-prices') || '{}');
+} catch {
+  savedPrices = {};
+}
+
+function renderProductPrice(productId, amount) {
+  const card = document.querySelector(`[data-product-id="${productId}"]`);
+  if (!card || !Number.isFinite(amount) || amount < 0) return;
+  card.querySelector('.listing-footer strong').textContent = new Intl.NumberFormat('en-GB', {
+    style: 'currency',
+    currency: 'GBP'
+  }).format(amount);
+}
+
+priceInputs.forEach((input) => {
+  const productId = input.dataset.priceFor;
+  const savedPrice = Number(savedPrices[productId]);
+  if (Number.isFinite(savedPrice) && savedPrice >= 0) {
+    input.value = savedPrice.toFixed(2);
+    renderProductPrice(productId, savedPrice);
+  }
+
+  input.addEventListener('change', () => {
+    const amount = Number(input.value);
+    if (!Number.isFinite(amount) || amount < 0) {
+      input.value = Number(savedPrices[productId] ?? input.defaultValue).toFixed(2);
+      return;
+    }
+    savedPrices[productId] = amount;
+    localStorage.setItem('bnx-prices', JSON.stringify(savedPrices));
+    renderProductPrice(productId, amount);
+  });
+});
+
+const photoSlots = document.querySelectorAll('[data-photo-slot]');
+let savedPhotos = {};
+try {
+  savedPhotos = JSON.parse(localStorage.getItem('bnx-photos') || '{}');
+} catch {
+  savedPhotos = {};
+}
+
+function applyPhoto(slot, source) {
+  const photo = document.querySelector(`[data-photo-slot="${slot}"]`);
+  if (!photo) return;
+  photo.src = source;
+  photo.closest('.listing-image')?.classList.add('has-photo');
+}
+
+Object.entries(savedPhotos).forEach(([slot, source]) => applyPhoto(slot, source));
+
+function optimizePhoto(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const image = new Image();
+      image.onerror = reject;
+      image.onload = () => {
+        const scale = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(image.naturalWidth * scale);
+        canvas.height = Math.round(image.naturalHeight * scale);
+        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/webp', 0.82));
+      };
+      image.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById('photo-file').addEventListener('change', async (event) => {
+  const fileInput = event.currentTarget;
+  const [file] = fileInput.files;
+  if (!file) return;
+
+  const slot = document.getElementById('photo-target').value;
+  try {
+    const source = await optimizePhoto(file);
+    applyPhoto(slot, source);
+    savedPhotos[slot] = source;
+    try {
+      localStorage.setItem('bnx-photos', JSON.stringify(savedPhotos));
+      document.getElementById('photo-file-name').textContent = `${file.name} saved for this browser.`;
+    } catch {
+      delete savedPhotos[slot];
+      document.getElementById('photo-file-name').textContent = `${file.name} is previewed, but could not be saved in browser storage.`;
+    }
+  } catch {
+    document.getElementById('photo-file-name').textContent = 'Could not load that image. Choose a different file.';
+  }
+  fileInput.value = '';
+});
 
 function renderBasket() {
   basketCount.textContent = basket.length;
@@ -102,16 +207,10 @@ listingButtons.forEach((button) => {
     const name = card.querySelector('h2').textContent;
     const specs = card.querySelector('.listing-content p').textContent;
     const price = card.querySelector('.listing-footer strong').textContent;
-    const imageClass = card.querySelector('.listing-image').className;
 
     document.getElementById('dialog-name').textContent = name;
     document.getElementById('dialog-specs').textContent = specs;
     document.getElementById('dialog-price').textContent = price;
-    const dialogImage = document.getElementById('dialog-image');
-    dialogImage.className = 'dialog-image';
-    if (imageClass.includes('midnight')) dialogImage.style.background = '#cfd8dc';
-    if (imageClass.includes('glacier')) dialogImage.style.background = '#bde0f2';
-    if (imageClass.includes('classic')) dialogImage.style.background = '#edf1f2';
 
     document.getElementById('add-to-basket').dataset.name = name;
     document.getElementById('add-to-basket').dataset.price = price;
@@ -151,11 +250,6 @@ document.getElementById('email-copy').addEventListener('click', () => {
   if (email === 'Add email address here') {
     showToast('Email address placeholder');
   }
-});
-
-document.getElementById('discord-link').addEventListener('click', (event) => {
-  event.preventDefault();
-  showToast('Discord link coming soon');
 });
 
 document.getElementById('contact-form').addEventListener('submit', (event) => {
