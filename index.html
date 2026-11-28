@@ -8,6 +8,7 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="ambient-sparkles" aria-hidden="true"></div>
   <header class="site-header">
     <nav class="main-nav" aria-label="Primary navigation">
       <a class="nav-link active" href="#landing" data-page="landing">Home</a>
@@ -27,9 +28,8 @@
       <button class="icon-button" id="management-toggle" type="button" aria-label="Open shop settings" title="Shop settings">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1A1.7 1.7 0 0 0 4.2 12H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
       </button>
-      <button class="icon-button basket-button" id="basket-toggle" type="button" aria-label="Open basket" title="Basket">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L20.5 8H7M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
-        <span class="basket-count" id="basket-count">0</span>
+      <button class="icon-button" id="appearance-toggle" type="button" aria-label="Open appearance settings" title="Appearance settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 0-3H12a2 2 0 0 1 0-4h3a6 6 0 0 0 0-12h-3Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="9.5" cy="6.5" r="1"/><circle cx="14.5" cy="6.5" r="1"/><circle cx="17" cy="9.5" r="1"/></svg>
       </button>
     </div>
   </header>
@@ -39,26 +39,19 @@
       <div class="hero">
         <div class="hero-copy">
           <p class="eyebrow">Custom console specialists</p>
-          <h1 id="landing-title">Built to play.<br><span>Tuned to last.</span></h1>
-          <p class="intro-text" id="shop-description">Add a short paragraph about the console work you do, the models you specialise in, and what makes each build yours.</p>
+          <h1 id="landing-title">Built to play<br><span>Tuned to last</span></h1>
+          <p class="intro-text" id="shop-description">BNX's Console Shop is where you can find modded consoles, controllers and additional parts in the North East. All items are tested, cleaned and modded, ready for a new home.</p>
           <div class="hero-actions">
             <button class="primary-button" type="button" data-page="listings">View listings</button>
             <button class="text-button" type="button" data-page="contact">Get in touch <span aria-hidden="true">→</span></button>
           </div>
         </div>
 
-        <div class="hero-gallery" aria-label="Previous console builds">
-          <div class="gallery-main">
-            <img class="gallery-photo" data-photo-slot="gallery-1" src="images/consoles/1.webp" alt="Xbox 360 console build with blue internal lighting">
-            <span>Console build 01</span>
-          </div>
-          <div class="gallery-side">
-            <div class="gallery-card">
-              <img class="gallery-photo" data-photo-slot="gallery-2" src="images/consoles/2.webp" alt="Xbox 360 build with red and blue internal lighting">
-            </div>
-            <div class="gallery-card gallery-card-blue">
-              <img class="gallery-photo" data-photo-slot="gallery-3" src="images/consoles/3.webp" alt="Close-up of a blue illuminated Xbox 360 ring">
-            </div>
+        <div class="hero-gallery" aria-label="Previous console build">
+          <div class="gallery-main" id="gallery-slideshow">
+            <img class="gallery-photo gallery-slide active" data-photo-slot="gallery-1" src="images/consoles/1.webp" alt="Xbox 360 console build">
+            <img class="gallery-photo gallery-slide" data-photo-slot="gallery-slideshow-next" src="images/consoles/2.webp" alt="Xbox 360 console build">
+            <span id="gallery-slide-label">Console build 01</span>
           </div>
         </div>
       </div>
@@ -78,12 +71,11 @@
         </div>
         <div class="filter-control" role="group" aria-label="Filter listings">
           <button class="filter-button active" type="button" data-filter="all">All</button>
-          <button class="filter-button" type="button" data-filter="360">Xbox 360</button>
         </div>
       </div>
 
       <div class="listings-grid">
-        <article class="listing-card" data-category="360" data-product-id="midnight">
+        <article class="listing-card" data-category="Xbox 360" data-product-id="midnight">
           <button class="listing-open" type="button" aria-label="View Midnight 360 details">
             <div class="listing-image midnight"><div class="mini-console"><span></span></div><img class="listing-photo" data-photo-slot="listing-midnight" alt="Midnight 360 console"></div>
             <div class="listing-content">
@@ -95,7 +87,7 @@
           </button>
         </article>
 
-        <article class="listing-card" data-category="360" data-product-id="glacier">
+        <article class="listing-card" data-category="Xbox 360" data-product-id="glacier">
           <button class="listing-open" type="button" aria-label="View Glacier 360 details">
             <div class="listing-image glacier"><div class="mini-console"><span></span></div><img class="listing-photo" data-photo-slot="listing-glacier" alt="Glacier 360 console"></div>
             <div class="listing-content">
@@ -107,7 +99,7 @@
           </button>
         </article>
 
-        <article class="listing-card" data-category="360" data-product-id="classic">
+        <article class="listing-card" data-category="Xbox 360" data-product-id="classic">
           <button class="listing-open" type="button" aria-label="View Classic 360 details">
             <div class="listing-image classic"><div class="mini-console"><span></span></div><img class="listing-photo" data-photo-slot="listing-classic" alt="Classic 360 console"></div>
             <div class="listing-content">
@@ -118,7 +110,15 @@
             </div>
           </button>
         </article>
+        <p class="listing-empty" id="listings-empty" hidden>No console listings are available.</p>
       </div>
+      <footer class="listings-footer">
+        <p>All purchases are completed on eBay. Selecting a listing takes you to its eBay page, where eBay checkout and any applicable buyer protections apply. This website does not process payments.</p>
+        <div class="policy-links">
+          <button type="button" data-policy-open="terms">Terms and Conditions</button>
+          <button type="button" data-policy-open="privacy">Privacy Policy</button>
+        </div>
+      </footer>
     </section>
 
     <section class="page" id="contact" aria-labelledby="contact-title">
@@ -152,63 +152,175 @@
     </section>
   </main>
 
-  <aside class="basket-drawer" id="basket-drawer" aria-hidden="true">
-    <div class="drawer-header">
-      <h2>Your basket</h2>
-      <button class="icon-button" id="basket-close" type="button" aria-label="Close basket">×</button>
-    </div>
-    <div class="basket-items" id="basket-items">
-      <p class="basket-empty">Your basket is empty.</p>
-    </div>
-    <button class="checkout-button" id="checkout-button" type="button">Demo checkout</button>
-  </aside>
-  <div class="drawer-backdrop" id="drawer-backdrop"></div>
-
   <dialog class="management-dialog" id="management-dialog" aria-labelledby="management-title">
     <button class="dialog-close" id="management-close" type="button" aria-label="Close shop settings">×</button>
     <div class="management-content">
       <p class="eyebrow">Shop settings</p>
       <h2 id="management-title">Manage your listings</h2>
-      <section class="management-section" aria-labelledby="price-settings-title">
-        <h3 id="price-settings-title">Console prices</h3>
-        <div class="price-settings">
-          <label for="price-midnight">Midnight 360</label>
-          <div class="price-input-wrap"><span>£</span><input id="price-midnight" type="number" min="0" step="0.01" value="299.00" data-price-for="midnight"></div>
-          <label for="price-glacier">Glacier 360</label>
-          <div class="price-input-wrap"><span>£</span><input id="price-glacier" type="number" min="0" step="0.01" value="349.00" data-price-for="glacier"></div>
-          <label for="price-classic">Classic 360</label>
-          <div class="price-input-wrap"><span>£</span><input id="price-classic" type="number" min="0" step="0.01" value="279.00" data-price-for="classic"></div>
+      <section class="management-section" aria-labelledby="listing-settings-title">
+        <h3 id="listing-settings-title">Edit listings</h3>
+        <div class="listing-settings" id="listing-settings"></div>
+      </section>
+      <section class="management-section" aria-labelledby="create-listing-title">
+        <h3 id="create-listing-title">Add a console</h3>
+        <form class="listing-create-form" id="listing-create-form">
+          <div class="form-field">
+            <label for="new-listing-name">Listing name</label>
+            <input id="new-listing-name" name="name" type="text" maxlength="60" placeholder="e.g. Neon 360" required>
+          </div>
+          <div class="form-field">
+            <label for="new-listing-price">Price</label>
+            <div class="price-input-wrap"><span>£</span><input id="new-listing-price" name="price" type="number" min="0" step="0.01" placeholder="299.00" required></div>
+          </div>
+          <div class="form-field wide">
+            <label for="new-listing-url">Marketplace listing URL (optional)</label>
+            <input id="new-listing-url" name="listingUrl" type="url" placeholder="https://www.ebay.co.uk/itm/...">
+          </div>
+          <div class="form-field wide">
+            <label for="new-listing-category">Category / item type</label>
+            <input id="new-listing-category" name="category" type="text" list="listing-category-suggestions" maxlength="40" placeholder="e.g. PS3 or custom RF board" required>
+          </div>
+          <div class="form-field wide">
+            <label for="new-listing-specs">Specifications</label>
+            <input id="new-listing-specs" name="specs" type="text" maxlength="120" placeholder="Storage · Mod · Finish" required>
+          </div>
+          <div class="form-field">
+            <label for="new-listing-status">Availability</label>
+            <select id="new-listing-status" name="status">
+              <option>In stock</option>
+              <option>Made to order</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="new-listing-photo">Photo (optional)</label>
+            <input id="new-listing-photo" name="photo" type="file" accept="image/*">
+          </div>
+          <button class="primary-button wide" type="submit">Create listing</button>
+        </form>
+        <p class="management-note" id="listing-create-message">Listing changes are saved in this browser.</p>
+      </section>
+      <section class="management-section" aria-labelledby="listing-storage-title">
+        <h3 id="listing-storage-title">Listing storage</h3>
+        <p class="management-note" id="listing-storage-status">Persistent browser storage is active.</p>
+        <div class="storage-actions">
+          <button class="secondary-button" id="export-listings" type="button">Export listings</button>
+          <label class="secondary-button" for="import-listings">Import listings</label>
+          <input id="import-listings" type="file" accept="application/json,.json">
         </div>
       </section>
+      <datalist id="listing-category-suggestions">
+        <option value="Xbox 360"></option>
+        <option value="PS3"></option>
+        <option value="Nintendo Switch"></option>
+        <option value="Nintendo DSi"></option>
+        <option value="Other"></option>
+      </datalist>
       <section class="management-section" aria-labelledby="photo-settings-title">
         <h3 id="photo-settings-title">Import a photo</h3>
         <label class="photo-target-label" for="photo-target">Show the photo in</label>
         <select id="photo-target">
           <option value="gallery-1">Landing page · Console build 01</option>
-          <option value="gallery-2">Landing page · Console build 02</option>
-          <option value="gallery-3">Landing page · Console build 03</option>
           <option value="listing-midnight">Listing · Midnight 360</option>
           <option value="listing-glacier">Listing · Glacier 360</option>
           <option value="listing-classic">Listing · Classic 360</option>
         </select>
         <label class="photo-file-label" for="photo-file">Choose image</label>
         <input id="photo-file" type="file" accept="image/*">
-        <p class="management-note" id="photo-file-name">Images and price changes are saved in this browser only.</p>
+        <p class="management-note" id="photo-file-name">Photos are saved in this browser only.</p>
       </section>
+    </div>
+  </dialog>
+
+  <dialog class="remove-listing-dialog" id="remove-listing-dialog" aria-labelledby="remove-listing-title">
+    <div class="remove-dialog-content">
+      <p class="eyebrow">Confirm removal</p>
+      <h2 id="remove-listing-title">Remove this listing?</h2>
+      <p class="management-note" id="remove-listing-description"></p>
+      <div class="remove-dialog-actions">
+        <button class="secondary-button" id="cancel-listing-removal" type="button">Keep listing</button>
+        <button class="danger-button" id="confirm-listing-removal" type="button">Remove listing</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="management-dialog appearance-dialog" id="appearance-dialog" aria-labelledby="appearance-title">
+    <button class="dialog-close" id="appearance-close" type="button" aria-label="Close appearance settings">×</button>
+    <div class="management-content">
+      <p class="eyebrow">Appearance settings</p>
+      <h2 id="appearance-title">Tune the design</h2>
+
+      <section class="management-section appearance-section">
+        <h3>Palette</h3>
+        <div class="appearance-grid">
+          <label>Light background <input id="appearance-frost" type="color" data-appearance="frost"></label>
+          <label>Light surface <input id="appearance-surface" type="color" data-appearance="surface"></label>
+          <label>Light text <input id="appearance-text" type="color" data-appearance="text"></label>
+          <label>Muted text <input id="appearance-muted" type="color" data-appearance="muted"></label>
+          <label>Dark background <input id="appearance-dark-frost" type="color" data-appearance="darkFrost"></label>
+          <label>Dark surface <input id="appearance-dark-surface" type="color" data-appearance="darkSurface"></label>
+          <label>Dark text <input id="appearance-dark-text" type="color" data-appearance="darkText"></label>
+          <label>Dark muted text <input id="appearance-dark-muted" type="color" data-appearance="darkMuted"></label>
+          <label>Border / line <input id="appearance-line" type="color" data-appearance="line"></label>
+          <label>Baby blue <input id="appearance-blue" type="color" data-appearance="blue"></label>
+          <label>Strong blue <input id="appearance-blue-strong" type="color" data-appearance="blueStrong"></label>
+        </div>
+      </section>
+
+      <section class="management-section appearance-section">
+        <h3>Animated sparkles</h3>
+        <label class="range-setting" for="appearance-density">Density <output id="appearance-density-output">45</output>
+          <input id="appearance-density" type="range" min="0" max="100" step="5" data-appearance="density">
+        </label>
+        <label class="range-setting" for="appearance-speed">Animation speed <output id="appearance-speed-output">18s</output>
+          <input id="appearance-speed" type="range" min="4" max="40" step="1" data-appearance="speed">
+        </label>
+        <div class="appearance-grid sparkle-colors">
+          <label>Blue sparkles <input id="appearance-sparkle-blue" type="color" data-appearance="sparkleBlue"></label>
+          <label>White sparkles <input id="appearance-sparkle-white" type="color" data-appearance="sparkleWhite"></label>
+        </div>
+      </section>
+
+      <div class="appearance-actions">
+        <button class="secondary-button" id="appearance-reset" type="button">Reset defaults</button>
+      </div>
     </div>
   </dialog>
 
   <dialog class="listing-dialog" id="listing-dialog">
     <button class="dialog-close" id="dialog-close" type="button" aria-label="Close listing">×</button>
     <div class="dialog-grid">
-      <div class="dialog-image" id="dialog-image"><div class="mini-console"><span></span></div></div>
+      <div class="dialog-image" id="dialog-image"><div class="mini-console"><span></span></div><img class="listing-photo" id="dialog-photo" alt=""></div>
       <div class="dialog-details">
-        <p class="eyebrow">Xbox 360 build</p>
+        <p class="eyebrow" id="dialog-category">Xbox 360</p>
         <h2 id="dialog-name">Midnight 360</h2>
         <p id="dialog-specs">250 GB · RGH 3 · Custom enclosure</p>
         <strong class="dialog-price" id="dialog-price">£299.00</strong>
-        <button class="primary-button" id="add-to-basket" type="button">Add to basket</button>
+        <a class="primary-button listing-outbound-link" id="take-to-listing" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Take me to listing</a>
       </div>
+    </div>
+  </dialog>
+
+  <dialog class="policy-dialog" id="terms-dialog" aria-labelledby="terms-title">
+    <button class="dialog-close" type="button" data-policy-close aria-label="Close Terms and Conditions">×</button>
+    <div class="policy-content">
+      <p class="eyebrow">The BNX Console Shop</p>
+      <h2 id="terms-title">Terms and Conditions</h2>
+      <p>This website is a storefront mock-up. Product descriptions, photographs, prices, and availability shown here are for display and may not match the current marketplace listing.</p>
+      <p>When you select “Take me to listing,” you leave this website and open the linked eBay listing. Any purchase, payment, delivery, return, or refund is handled through that listing and is subject to the applicable eBay terms, seller terms, and buyer-protection eligibility.</p>
+      <p>This website does not accept orders or process payments. Check the eBay listing details before purchasing.</p>
+      <button class="secondary-button policy-close-button" type="button" data-policy-close>Close</button>
+    </div>
+  </dialog>
+
+  <dialog class="policy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+    <button class="dialog-close" type="button" data-policy-close aria-label="Close Privacy Policy">×</button>
+    <div class="policy-content">
+      <p class="eyebrow">The BNX Console Shop</p>
+      <h2 id="privacy-title">Privacy Policy</h2>
+      <p>This mock-up does not collect or transmit visitors’ personal information. It has no visitor accounts, analytics, or server-side contact form. The contact form is demonstrational and does not send or save your message.</p>
+      <p>Appearance preferences and shop-management content, such as listing names, prices, URLs, categories, and selected photos, may be saved in this browser’s local storage. This data stays in the browser and is not sent to the shop through this website.</p>
+      <p>Links to eBay and Discord take you to third-party services. Their handling of data is governed by their own privacy policies and settings.</p>
+      <button class="secondary-button policy-close-button" type="button" data-policy-close>Close</button>
     </div>
   </dialog>
 

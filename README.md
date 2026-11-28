@@ -1,6 +1,6 @@
 # The BNX Console Shop
 
-**Release:** ALPHA-ConsoleModsSite (v1.2.0)
+**Release:** ALPHA-ConsoleModsSite (v2.0.1)
 
 A responsive, standalone mock-up storefront for custom and modded Xbox 360 consoles.
 
