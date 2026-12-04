@@ -1,6 +1,6 @@
-# BNX Console Shop (ALPHA V3.0)
+# BNX Console Shop (ALPHA Build V.3.0.0)
 
-**Release:** BNX Console Shop (ALPHA V3.0)
+**Release:** BNX Console Shop (ALPHA Build V.3.0.0)
 
 A responsive, standalone mock-up storefront for custom and modded Xbox 360 consoles.
 
