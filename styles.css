@@ -343,6 +343,7 @@ h1 {
 .contact-form input:focus, .contact-form textarea:focus { border-color:var(--blue-strong); }
 .contact-form textarea { resize:vertical; }
 .contact-form button { justify-self:start; margin-top:6px; }
+.form-note { grid-column:1/-1; margin:0; color:var(--muted); font-size:12px; line-height:1.5; }
 
 .management-dialog { width:min(560px, 92vw); max-height:90vh; overflow-y:auto; border:1px solid var(--line); border-radius:2px; padding:0; background:var(--surface); color:var(--text); }
 .management-dialog::backdrop { background:rgba(20,30,35,.55); }

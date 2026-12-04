@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The BNX Console Shop</title>
+  <title>BNX Console Shop (ALPHA V3.0)</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <script type="module" src="script.js"></script>
 </head>
 <body>
   <div class="ambient-sparkles" aria-hidden="true"></div>
@@ -75,41 +75,6 @@
       </div>
 
       <div class="listings-grid">
-        <article class="listing-card" data-category="Xbox 360" data-product-id="midnight">
-          <button class="listing-open" type="button" aria-label="View Midnight 360 details">
-            <div class="listing-image midnight"><div class="mini-console"><span></span></div><img class="listing-photo" data-photo-slot="listing-midnight" alt="Midnight 360 console"></div>
-            <div class="listing-content">
-              <div class="listing-meta"><span>Xbox 360</span><span>In stock</span></div>
-              <h2>Midnight 360</h2>
-              <p>250 GB · RGH 3 · Custom enclosure</p>
-              <div class="listing-footer"><strong>£299.00</strong><span>View build →</span></div>
-            </div>
-          </button>
-        </article>
-
-        <article class="listing-card" data-category="Xbox 360" data-product-id="glacier">
-          <button class="listing-open" type="button" aria-label="View Glacier 360 details">
-            <div class="listing-image glacier"><div class="mini-console"><span></span></div><img class="listing-photo" data-photo-slot="listing-glacier" alt="Glacier 360 console"></div>
-            <div class="listing-content">
-              <div class="listing-meta"><span>Xbox 360</span><span>In stock</span></div>
-              <h2>Glacier 360</h2>
-              <p>500 GB · RGH 3 · Aurora lighting</p>
-              <div class="listing-footer"><strong>£349.00</strong><span>View build →</span></div>
-            </div>
-          </button>
-        </article>
-
-        <article class="listing-card" data-category="Xbox 360" data-product-id="classic">
-          <button class="listing-open" type="button" aria-label="View Classic 360 details">
-            <div class="listing-image classic"><div class="mini-console"><span></span></div><img class="listing-photo" data-photo-slot="listing-classic" alt="Classic 360 console"></div>
-            <div class="listing-content">
-              <div class="listing-meta"><span>Xbox 360</span><span>Made to order</span></div>
-              <h2>Classic 360</h2>
-              <p>250 GB · Standard mod · Original finish</p>
-              <div class="listing-footer"><strong>£279.00</strong><span>View build →</span></div>
-            </div>
-          </button>
-        </article>
         <p class="listing-empty" id="listings-empty" hidden>No console listings are available.</p>
       </div>
       <footer class="listings-footer">
@@ -135,17 +100,18 @@
             <div><span>Discord</span><strong>Join the BNX Console Shop server</strong></div>
             <span aria-hidden="true">↗</span>
           </a>
-          <button class="contact-link" id="email-copy" type="button">
+          <a class="contact-link" id="email-link" href="mailto:mxvzopvf1@duck.com">
             <div class="contact-icon">@</div>
-            <div><span>Email</span><strong id="email-address">Add email address here</strong></div>
+            <div><span>Email</span><strong id="email-address">mxvzopvf1@duck.com</strong></div>
             <span aria-hidden="true">↗</span>
-          </button>
+          </a>
           <form class="contact-form" id="contact-form">
             <label for="contact-name">Name</label>
             <input id="contact-name" name="name" type="text" placeholder="Your name" required>
             <label for="contact-message">Message</label>
             <textarea id="contact-message" name="message" rows="4" placeholder="Tell us about your build" required></textarea>
             <button class="primary-button" type="submit">Send enquiry</button>
+            <p class="form-note">This opens your email app with the enquiry ready to send.</p>
           </form>
         </div>
       </div>
@@ -197,11 +163,12 @@
           </div>
           <button class="primary-button wide" type="submit">Create listing</button>
         </form>
-        <p class="management-note" id="listing-create-message">Listing changes are saved in this browser.</p>
+        <p class="management-note" id="listing-create-message">Local changes are saved in this browser. To publish listings for everyone, update data/listings.json in the GitHub repository.</p>
       </section>
       <section class="management-section" aria-labelledby="listing-storage-title">
         <h3 id="listing-storage-title">Listing storage</h3>
         <p class="management-note" id="listing-storage-status">Persistent browser storage is active.</p>
+        <p class="management-note" id="listing-storage-origin"></p>
         <div class="storage-actions">
           <button class="secondary-button" id="export-listings" type="button">Export listings</button>
           <label class="secondary-button" for="import-listings">Import listings</label>
@@ -317,7 +284,7 @@
     <div class="policy-content">
       <p class="eyebrow">The BNX Console Shop</p>
       <h2 id="privacy-title">Privacy Policy</h2>
-      <p>This mock-up does not collect or transmit visitors’ personal information. It has no visitor accounts, analytics, or server-side contact form. The contact form is demonstrational and does not send or save your message.</p>
+      <p>This website does not have visitor accounts, analytics, or a server-side contact form. The contact form opens your device’s email application using mailto; your email provider then handles the message and any personal information.</p>
       <p>Appearance preferences and shop-management content, such as listing names, prices, URLs, categories, and selected photos, may be saved in this browser’s local storage. This data stays in the browser and is not sent to the shop through this website.</p>
       <p>Links to eBay and Discord take you to third-party services. Their handling of data is governed by their own privacy policies and settings.</p>
       <button class="secondary-button policy-close-button" type="button" data-policy-close>Close</button>

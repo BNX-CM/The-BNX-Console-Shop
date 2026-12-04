@@ -176,6 +176,10 @@ function saveStoredData(key, value) {
     localStorage.setItem(key, JSON.stringify(value));
     return true;
   } catch {
+    const storageStatus = document.getElementById('listing-storage-status');
+    if (storageStatus) {
+      storageStatus.textContent = 'Could not save changes in browser storage. Export a backup or free browser storage space.';
+    }
     return false;
   }
 }
@@ -185,6 +189,8 @@ try {
   localStorage.removeItem('bnx-storage-check');
   const storageStatus = document.getElementById('listing-storage-status');
   if (storageStatus) storageStatus.textContent = 'Persistent browser storage is active.';
+  const storageOrigin = document.getElementById('listing-storage-origin');
+  if (storageOrigin) storageOrigin.textContent = `This browser saves listings for ${window.location.origin}. Reopen this same address in the same browser to see them.`;
 } catch {
   const storageStatus = document.getElementById('listing-storage-status');
   if (storageStatus) storageStatus.textContent = 'Persistent storage is unavailable in this browser mode.';
@@ -194,6 +200,21 @@ const listingsGrid = document.querySelector('.listings-grid');
 const listingSettings = document.getElementById('listing-settings');
 const photoTarget = document.getElementById('photo-target');
 const filterControl = document.querySelector('.filter-control');
+async function loadPublicListings() {
+  try {
+    const response = await fetch('./data/listings.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error(`Listings request failed: ${response.status}`);
+    const listings = await response.json();
+    if (!Array.isArray(listings)) throw new Error('Listings data is not an array');
+    return listings;
+  } catch (error) {
+    console.error('Could not load public listings', error);
+    showToast('Listings could not be loaded');
+    return [];
+  }
+}
+
+const publicListings = await loadPublicListings();
 let savedPrices = readStoredData('bnx-prices', {});
 let savedNames = readStoredData('bnx-names', {});
 let savedCategories = readStoredData('bnx-categories', {});
@@ -204,6 +225,12 @@ let customListings = readStoredData('bnx-custom-listings', []);
 let removedListings = readStoredData('bnx-removed-listings', []);
 if (!Array.isArray(customListings)) customListings = [];
 if (!Array.isArray(removedListings)) removedListings = [];
+customListings = customListings.filter((listing) => (
+  listing && typeof listing.id === 'string' && listing.id.startsWith('custom-') &&
+  typeof listing.name === 'string' && typeof listing.specs === 'string' &&
+  Number.isFinite(Number(listing.price)) && Number(listing.price) >= 0
+)).map((listing) => ({ ...listing, category: listing.category || 'Xbox 360' }));
+const publicListingIds = new Set(publicListings.map((listing) => listing.id));
 
 function formatPrice(amount) {
   return new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(amount);
@@ -222,7 +249,8 @@ function normalizeListingUrl(value) {
 
 function getListingUrl(productId) {
   const customListing = customListings.find((listing) => listing.id === productId);
-  const value = customListing ? customListing.url : savedListingUrls[productId];
+  const publicListing = publicListings.find((listing) => listing.id === productId);
+  const value = customListing ? customListing.url : savedListingUrls[productId] || publicListing?.url;
   return typeof value === 'string' ? normalizeListingUrl(value) || '' : '';
 }
 
@@ -323,7 +351,7 @@ function createCustomListingCard(listing) {
   openButton.setAttribute('aria-label', `View ${listing.name} details`);
 
   const imageArea = document.createElement('div');
-  imageArea.className = 'listing-image custom';
+  imageArea.className = `listing-image ${listing.theme || 'custom'}`;
   const consoleShape = document.createElement('div');
   consoleShape.className = 'mini-console';
   consoleShape.append(document.createElement('span'));
@@ -331,6 +359,10 @@ function createCustomListingCard(listing) {
   photo.className = 'listing-photo';
   photo.dataset.photoSlot = `listing-${listing.id}`;
   photo.alt = `${listing.name} console`;
+  if (listing.photo) {
+    photo.src = listing.photo;
+    imageArea.classList.add('has-photo');
+  }
   imageArea.append(consoleShape, photo);
 
   const content = document.createElement('div');
@@ -361,6 +393,14 @@ function createCustomListingCard(listing) {
   addPhotoTargetOption(listing.id, listing.name);
 }
 
+publicListings.forEach((listing) => {
+  const savedListing = customListings.find((item) => item.id === listing.id);
+  const mergedListing = savedListing
+    ? { ...listing, ...savedListing, photo: savedListing.photo || listing.photo }
+    : listing;
+  createCustomListingCard(mergedListing);
+});
+
 document.querySelectorAll('.listing-card').forEach((card) => {
   const productId = card.dataset.productId;
   if (removedListings.includes(productId)) {
@@ -379,12 +419,9 @@ document.querySelectorAll('.listing-card').forEach((card) => {
   card.querySelector('.listing-meta span:last-child').textContent = status;
 });
 
-customListings = customListings.filter((listing) => (
-  listing && typeof listing.id === 'string' && listing.id.startsWith('custom-') &&
-  typeof listing.name === 'string' && typeof listing.specs === 'string' &&
-  Number.isFinite(Number(listing.price)) && Number(listing.price) >= 0
-)).map((listing) => ({ ...listing, category: listing.category || 'Xbox 360' }));
-customListings.forEach((listing) => createCustomListingCard(listing));
+customListings
+  .filter((listing) => !publicListingIds.has(listing.id))
+  .forEach((listing) => createCustomListingCard(listing));
 document.querySelectorAll('.listing-card').forEach((card) => {
   const productId = card.dataset.productId;
   addPhotoTargetOption(productId, card.querySelector('.listing-content h2').textContent);
@@ -734,12 +771,13 @@ document.getElementById('export-listings').addEventListener('click', () => {
   download.href = url;
   download.download = 'bnx-listings.json';
   download.click();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   document.getElementById('listing-storage-status').textContent = 'Listings exported successfully.';
 });
 
 document.getElementById('import-listings').addEventListener('change', async (event) => {
-  const [file] = event.currentTarget.files;
+  const fileInput = event.currentTarget;
+  const [file] = fileInput.files;
   if (!file) return;
   try {
     const snapshot = JSON.parse(await file.text());
@@ -759,7 +797,7 @@ document.getElementById('import-listings').addEventListener('change', async (eve
   } catch {
     document.getElementById('listing-storage-status').textContent = 'That file could not be imported.';
   } finally {
-    event.currentTarget.value = '';
+    fileInput.value = '';
   }
 });
 
@@ -918,17 +956,14 @@ listingDialog.addEventListener('click', (event) => {
   if (event.target === listingDialog) listingDialog.close();
 });
 
-document.getElementById('email-copy').addEventListener('click', () => {
-  const email = document.getElementById('email-address').textContent;
-  if (email === 'Add email address here') {
-    showToast('Email address placeholder');
-  }
-});
-
 document.getElementById('contact-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  showToast('Demo enquiry ready to send');
-  event.currentTarget.reset();
+  const form = event.currentTarget;
+  const name = form.elements.name.value.trim();
+  const message = form.elements.message.value.trim();
+  const subject = `BNX Console Shop enquiry from ${name}`;
+  const body = `Name: ${name}\n\n${message}`;
+  window.location.href = `mailto:mxvzopvf1@duck.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
 
 const initialPage = window.location.hash.replace('#', '');

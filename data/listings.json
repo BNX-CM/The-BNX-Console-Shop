@@ -1,0 +1,35 @@
+[
+  {
+    "id": "custom-43f2c655-078b-46fe-9b9d-2dd17fad48db",
+    "name": "Xbox 360 Arcade",
+    "category": "Xbox 360",
+    "status": "In stock",
+    "price": 154.99,
+    "specs": "250GB HDD - RGH1.2 (Matrix Chip) - BLUE 12V LED + RF MOD. (Includes Power Brick))",
+    "theme": "custom",
+    "photo": "images/consoles/Xbox 360 Arcade - BLUE.png",
+    "url": ""
+  },
+  {
+    "id": "custom-25c51d1c-6fed-4d4c-95c4-a5c03c8b4cb3",
+    "name": "Xbox 360 Elite",
+    "category": "Xbox 360",
+    "status": "In stock",
+    "price": 99.99,
+    "specs": "250GB HDD - RGH1.2 (Matrix Chip). (Includes Power Brick)",
+    "theme": "custom",
+    "photo": "images/consoles/Xbox 360 Elite.jpg",
+    "url": ""
+  },
+  {
+    "id": "custom-b0883ebd-c708-49f3-8258-04505d1317dd",
+    "name": "Xbox 360 Slim",
+    "category": "Xbox 360",
+    "status": "In stock",
+    "price": 159.99,
+    "specs": "1TB HDD - RGH3.0 (1Kohm) - RED 12V LED + RF MOD (Includes UK Power Adapter)",
+    "theme": "custom",
+    "photo": "images/consoles/Xbox 360 Slim - RED.jpg",
+    "url": ""
+  }
+]
