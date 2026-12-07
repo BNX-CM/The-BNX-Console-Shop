@@ -135,6 +135,23 @@ document.getElementById('appearance-reset').addEventListener('click', () => {
 syncAppearanceControls();
 applyAppearance();
 
+window.addEventListener('storage', (event) => {
+  if (event.key === 'bnx-appearance') {
+    appearanceSettings = { ...appearanceDefaults, ...readStoredData('bnx-appearance', {}) };
+    syncAppearanceControls();
+    applyAppearance();
+  }
+  if (event.key === 'bnx-theme') {
+    if (event.newValue === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    updateThemeButton();
+    applyAppearance();
+  }
+});
+
 
 document.getElementById('management-toggle').addEventListener('click', () => managementDialog.showModal());
 document.getElementById('management-close').addEventListener('click', () => managementDialog.close());

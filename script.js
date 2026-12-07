@@ -36,6 +36,58 @@ function updateThemeButton() {
   themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
 }
 
+const appearanceDefaults = {
+  frost: '#f7fbfd', surface: '#ffffff', text: '#17212b', muted: '#667681',
+  darkFrost: '#25282b', darkSurface: '#303438', darkText: '#edf5f7', darkMuted: '#adb8bd',
+  line: '#dce8ed', blue: '#89c7eb', blueStrong: '#64b1df',
+  sparkleBlue: '#89c7eb', sparkleWhite: '#ffffff', density: 45, speed: 18
+};
+
+function readAppearanceSettings() {
+  try {
+    const stored = JSON.parse(localStorage.getItem('bnx-appearance') || '{}');
+    return { ...appearanceDefaults, ...stored };
+  } catch (error) {
+    console.warn('Could not read the saved colour scheme', error);
+    return { ...appearanceDefaults };
+  }
+}
+
+let appearanceSettings = readAppearanceSettings();
+
+function renderSparkles(count) {
+  if (!appearanceLayer) return;
+  appearanceLayer.replaceChildren();
+  for (let index = 0; index < count; index += 1) {
+    const particle = document.createElement('span');
+    particle.className = 'ambient-sparkle';
+    particle.style.left = `${seededRandom(index + 1).toFixed(4) * 100}%`;
+    particle.style.top = `${seededRandom(index + 31).toFixed(4) * 100}%`;
+    particle.style.setProperty('--sparkle-color', index % 3 === 0 ? 'var(--sparkle-white)' : 'var(--sparkle-blue)');
+    particle.style.setProperty('--sparkle-size', `${seededRandom(index + 71) > .72 ? 4 : 2}px`);
+    particle.style.setProperty('--sparkle-duration', `${appearanceSettings.speed + seededRandom(index + 111) * 12}s`);
+    particle.style.animationDelay = `${-seededRandom(index + 151) * 20}s`;
+    appearanceLayer.append(particle);
+  }
+}
+
+function applyAppearance() {
+  const root = document.documentElement;
+  const isDark = root.dataset.theme === 'dark';
+  root.style.setProperty('--sparkle-blue', appearanceSettings.sparkleBlue);
+  root.style.setProperty('--sparkle-white', appearanceSettings.sparkleWhite);
+  root.style.setProperty('--sparkle-speed', `${appearanceSettings.speed}s`);
+  root.style.setProperty('--sparkle-opacity', String(isDark ? .42 : .55));
+  root.style.setProperty('--frost', isDark ? appearanceSettings.darkFrost : appearanceSettings.frost);
+  root.style.setProperty('--surface', isDark ? appearanceSettings.darkSurface : appearanceSettings.surface);
+  root.style.setProperty('--text', isDark ? appearanceSettings.darkText : appearanceSettings.text);
+  root.style.setProperty('--muted', isDark ? appearanceSettings.darkMuted : appearanceSettings.muted);
+  root.style.setProperty('--line', appearanceSettings.line);
+  root.style.setProperty('--blue', appearanceSettings.blue);
+  root.style.setProperty('--blue-strong', appearanceSettings.blueStrong);
+  renderSparkles(Number(appearanceSettings.density));
+}
+
 themeToggle.addEventListener('click', () => {
   const isDark = document.documentElement.dataset.theme === 'dark';
   if (isDark) {
@@ -49,27 +101,31 @@ themeToggle.addEventListener('click', () => {
     console.warn('Could not save the appearance preference', error);
   }
   updateThemeButton();
+  applyAppearance();
 });
 updateThemeButton();
+applyAppearance();
 
 function seededRandom(seed) {
   const value = Math.sin(seed * 999) * 10000;
   return value - Math.floor(value);
 }
 
-if (appearanceLayer) {
-  for (let index = 0; index < 45; index += 1) {
-    const particle = document.createElement('span');
-    particle.className = 'ambient-sparkle';
-    particle.style.left = `${seededRandom(index + 1) * 100}%`;
-    particle.style.top = `${seededRandom(index + 31) * 100}%`;
-    particle.style.setProperty('--sparkle-color', index % 3 === 0 ? 'var(--sparkle-white)' : 'var(--sparkle-blue)');
-    particle.style.setProperty('--sparkle-size', `${seededRandom(index + 71) > .72 ? 4 : 2}px`);
-    particle.style.setProperty('--sparkle-duration', `${18 + seededRandom(index + 111) * 12}s`);
-    particle.style.animationDelay = `${-seededRandom(index + 151) * 20}s`;
-    appearanceLayer.append(particle);
+window.addEventListener('storage', (event) => {
+  if (event.key === 'bnx-appearance') {
+    appearanceSettings = readAppearanceSettings();
+    applyAppearance();
   }
-}
+  if (event.key === 'bnx-theme') {
+    if (event.newValue === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    updateThemeButton();
+    applyAppearance();
+  }
+});
 
 document.querySelectorAll('[data-policy-open]').forEach((button) => {
   button.addEventListener('click', () => {

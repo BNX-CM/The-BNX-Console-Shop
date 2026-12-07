@@ -17,3 +17,5 @@ Open `http://127.0.0.1:4173`.
 Public listings are loaded from `data/listings.json`. To publish a listing change, edit that file in the GitHub repository and commit the change; GitHub Pages will redeploy the updated site. Photos referenced by listings should be committed inside the repository, for example under `images/consoles/`.
 
 Changes made with **Shop Settings** are saved in that browser only. They do not write back to GitHub and are not the publishing source.
+
+Appearance settings from **Appearance settings** are shared by the admin and customer-facing pages in the same browser. Open tabs update when their saved colour scheme or theme changes.
