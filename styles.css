@@ -412,6 +412,9 @@ h1 {
 .policy-content p:not(.eyebrow) { color:var(--muted); font-size:14px; line-height:1.75; }
 .policy-close-button { margin-top:14px; }
 .dialog-close { position:absolute; z-index:2; right:14px; top:14px; width:36px; height:36px; border:1px solid var(--line); border-radius:50%; background:var(--surface); color:var(--text); font-size:22px; }
+.listing-dialog .dialog-close { border-color:var(--blue-strong); background:var(--blue); color:#17212b; transition:background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.listing-dialog .dialog-close:hover { border-color:var(--blue-strong); background:var(--blue-strong); }
+.listing-dialog .dialog-close:focus-visible { outline:2px solid var(--blue-strong); outline-offset:3px; }
 .dialog-grid { display:grid; grid-template-columns:55% 45%; min-height:420px; }
 .dialog-image { display:grid; place-items:center; position:relative; overflow:hidden; background:#dceaf0; border:1px solid transparent; transition:border-color .22s ease, box-shadow .22s ease; }
 .dialog-image.has-photo .listing-photo { opacity:1; }
