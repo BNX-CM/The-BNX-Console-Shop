@@ -25,12 +25,6 @@
       <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Appearance">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
       </button>
-      <button class="icon-button" id="management-toggle" type="button" aria-label="Open shop settings" title="Shop settings">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1A1.7 1.7 0 0 0 4.2 12H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
-      </button>
-      <button class="icon-button" id="appearance-toggle" type="button" aria-label="Open appearance settings" title="Appearance settings">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 0-3H12a2 2 0 0 1 0-4h3a6 6 0 0 0 0-12h-3Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="9.5" cy="6.5" r="1"/><circle cx="14.5" cy="6.5" r="1"/><circle cx="17" cy="9.5" r="1"/></svg>
-      </button>
     </div>
   </header>
 
@@ -118,141 +112,6 @@
     </section>
   </main>
 
-  <dialog class="management-dialog" id="management-dialog" aria-labelledby="management-title">
-    <button class="dialog-close" id="management-close" type="button" aria-label="Close shop settings">×</button>
-    <div class="management-content">
-      <p class="eyebrow">Shop settings</p>
-      <h2 id="management-title">Manage your listings</h2>
-      <section class="management-section" aria-labelledby="listing-settings-title">
-        <h3 id="listing-settings-title">Edit listings</h3>
-        <div class="listing-settings" id="listing-settings"></div>
-      </section>
-      <section class="management-section" aria-labelledby="create-listing-title">
-        <h3 id="create-listing-title">Add a console</h3>
-        <form class="listing-create-form" id="listing-create-form">
-          <div class="form-field">
-            <label for="new-listing-name">Listing name</label>
-            <input id="new-listing-name" name="name" type="text" maxlength="60" placeholder="e.g. Neon 360" required>
-          </div>
-          <div class="form-field">
-            <label for="new-listing-price">Price</label>
-            <div class="price-input-wrap"><span>£</span><input id="new-listing-price" name="price" type="number" min="0" step="0.01" placeholder="299.00" required></div>
-          </div>
-          <div class="form-field wide">
-            <label for="new-listing-url">Marketplace listing URL (optional)</label>
-            <input id="new-listing-url" name="listingUrl" type="url" placeholder="https://www.ebay.co.uk/itm/...">
-          </div>
-          <div class="form-field wide">
-            <label for="new-listing-category">Category / item type</label>
-            <input id="new-listing-category" name="category" type="text" list="listing-category-suggestions" maxlength="40" placeholder="e.g. PS3 or custom RF board" required>
-          </div>
-          <div class="form-field wide">
-            <label for="new-listing-specs">Specifications</label>
-            <input id="new-listing-specs" name="specs" type="text" maxlength="120" placeholder="Storage · Mod · Finish" required>
-          </div>
-          <div class="form-field">
-            <label for="new-listing-status">Availability</label>
-            <select id="new-listing-status" name="status">
-              <option>In stock</option>
-              <option>Made to order</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="new-listing-photo">Photo (optional)</label>
-            <input id="new-listing-photo" name="photo" type="file" accept="image/*">
-          </div>
-          <button class="primary-button wide" type="submit">Create listing</button>
-        </form>
-        <p class="management-note" id="listing-create-message">Local changes are saved in this browser. To publish listings for everyone, update data/listings.json in the GitHub repository.</p>
-      </section>
-      <section class="management-section" aria-labelledby="listing-storage-title">
-        <h3 id="listing-storage-title">Listing storage</h3>
-        <p class="management-note" id="listing-storage-status">Persistent browser storage is active.</p>
-        <p class="management-note" id="listing-storage-origin"></p>
-        <div class="storage-actions">
-          <button class="secondary-button" id="export-listings" type="button">Export listings</button>
-          <label class="secondary-button" for="import-listings">Import listings</label>
-          <input id="import-listings" type="file" accept="application/json,.json">
-        </div>
-      </section>
-      <datalist id="listing-category-suggestions">
-        <option value="Xbox 360"></option>
-        <option value="PS3"></option>
-        <option value="Nintendo Switch"></option>
-        <option value="Nintendo DSi"></option>
-        <option value="Other"></option>
-      </datalist>
-      <section class="management-section" aria-labelledby="photo-settings-title">
-        <h3 id="photo-settings-title">Import a photo</h3>
-        <label class="photo-target-label" for="photo-target">Show the photo in</label>
-        <select id="photo-target">
-          <option value="gallery-1">Landing page · Console build 01</option>
-          <option value="listing-midnight">Listing · Midnight 360</option>
-          <option value="listing-glacier">Listing · Glacier 360</option>
-          <option value="listing-classic">Listing · Classic 360</option>
-        </select>
-        <label class="photo-file-label" for="photo-file">Choose image</label>
-        <input id="photo-file" type="file" accept="image/*">
-        <p class="management-note" id="photo-file-name">Photos are saved in this browser only.</p>
-      </section>
-    </div>
-  </dialog>
-
-  <dialog class="remove-listing-dialog" id="remove-listing-dialog" aria-labelledby="remove-listing-title">
-    <div class="remove-dialog-content">
-      <p class="eyebrow">Confirm removal</p>
-      <h2 id="remove-listing-title">Remove this listing?</h2>
-      <p class="management-note" id="remove-listing-description"></p>
-      <div class="remove-dialog-actions">
-        <button class="secondary-button" id="cancel-listing-removal" type="button">Keep listing</button>
-        <button class="danger-button" id="confirm-listing-removal" type="button">Remove listing</button>
-      </div>
-    </div>
-  </dialog>
-
-  <dialog class="management-dialog appearance-dialog" id="appearance-dialog" aria-labelledby="appearance-title">
-    <button class="dialog-close" id="appearance-close" type="button" aria-label="Close appearance settings">×</button>
-    <div class="management-content">
-      <p class="eyebrow">Appearance settings</p>
-      <h2 id="appearance-title">Tune the design</h2>
-
-      <section class="management-section appearance-section">
-        <h3>Palette</h3>
-        <div class="appearance-grid">
-          <label>Light background <input id="appearance-frost" type="color" data-appearance="frost"></label>
-          <label>Light surface <input id="appearance-surface" type="color" data-appearance="surface"></label>
-          <label>Light text <input id="appearance-text" type="color" data-appearance="text"></label>
-          <label>Muted text <input id="appearance-muted" type="color" data-appearance="muted"></label>
-          <label>Dark background <input id="appearance-dark-frost" type="color" data-appearance="darkFrost"></label>
-          <label>Dark surface <input id="appearance-dark-surface" type="color" data-appearance="darkSurface"></label>
-          <label>Dark text <input id="appearance-dark-text" type="color" data-appearance="darkText"></label>
-          <label>Dark muted text <input id="appearance-dark-muted" type="color" data-appearance="darkMuted"></label>
-          <label>Border / line <input id="appearance-line" type="color" data-appearance="line"></label>
-          <label>Baby blue <input id="appearance-blue" type="color" data-appearance="blue"></label>
-          <label>Strong blue <input id="appearance-blue-strong" type="color" data-appearance="blueStrong"></label>
-        </div>
-      </section>
-
-      <section class="management-section appearance-section">
-        <h3>Animated sparkles</h3>
-        <label class="range-setting" for="appearance-density">Density <output id="appearance-density-output">45</output>
-          <input id="appearance-density" type="range" min="0" max="100" step="5" data-appearance="density">
-        </label>
-        <label class="range-setting" for="appearance-speed">Animation speed <output id="appearance-speed-output">18s</output>
-          <input id="appearance-speed" type="range" min="4" max="40" step="1" data-appearance="speed">
-        </label>
-        <div class="appearance-grid sparkle-colors">
-          <label>Blue sparkles <input id="appearance-sparkle-blue" type="color" data-appearance="sparkleBlue"></label>
-          <label>White sparkles <input id="appearance-sparkle-white" type="color" data-appearance="sparkleWhite"></label>
-        </div>
-      </section>
-
-      <div class="appearance-actions">
-        <button class="secondary-button" id="appearance-reset" type="button">Reset defaults</button>
-      </div>
-    </div>
-  </dialog>
-
   <dialog class="listing-dialog" id="listing-dialog">
     <button class="dialog-close" id="dialog-close" type="button" aria-label="Close listing">×</button>
     <div class="dialog-grid">
@@ -285,7 +144,7 @@
       <p class="eyebrow">The BNX Console Shop</p>
       <h2 id="privacy-title">Privacy Policy</h2>
       <p>This website does not have visitor accounts, analytics, or a server-side contact form. The contact form opens your device’s email application using mailto; your email provider then handles the message and any personal information.</p>
-      <p>Appearance preferences and shop-management content, such as listing names, prices, URLs, categories, and selected photos, may be saved in this browser’s local storage. This data stays in the browser and is not sent to the shop through this website.</p>
+      <p>Your appearance preference may be saved in this browser’s local storage. It stays in the browser and is not sent to the shop through this website.</p>
       <p>Links to eBay and Discord take you to third-party services. Their handling of data is governed by their own privacy policies and settings.</p>
       <button class="secondary-button policy-close-button" type="button" data-policy-close>Close</button>
     </div>
