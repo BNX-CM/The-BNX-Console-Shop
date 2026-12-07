@@ -95,6 +95,13 @@ button { cursor: pointer; }
 }
 .nav-link.active { color: var(--text); }
 .nav-link.active::after { right: 0; }
+.icon-button.menu-toggle { display:none; justify-self:start; }
+.menu-toggle span { position:absolute; width:17px; height:1.5px; border-radius:2px; background:currentColor; transition:transform .18s ease, opacity .18s ease; }
+.menu-toggle span:first-child { transform:translateY(-5px); }
+.menu-toggle span:last-child { transform:translateY(5px); }
+.menu-toggle[aria-expanded="true"] span:first-child { transform:rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+.menu-toggle[aria-expanded="true"] span:last-child { transform:rotate(-45deg); }
 .brand {
   display: flex;
   align-items: center;
@@ -327,6 +334,14 @@ h1 {
 .listing-card.hidden { display:none; }
 .listing-empty { grid-column:1/-1; margin:0; border-top:1px solid var(--line); padding:22px 0; color:var(--muted); }
 
+@media (max-width: 1200px) {
+  .icon-button.menu-toggle { display:grid; }
+  .main-nav { display:none; position:absolute; z-index:21; top:100%; left:0; right:0; flex-direction:column; gap:0; padding:8px 20px 14px; border-bottom:1px solid var(--line); background:var(--frost); box-shadow:0 12px 24px rgba(20,30,35,.12); }
+  .site-header.menu-open .main-nav { display:flex; }
+  .main-nav .nav-link { width:100%; padding:14px 0; }
+  .main-nav .nav-link::after { bottom:7px; }
+}
+
 .contact-layout { min-height:calc(100vh - var(--header-height)); display:grid; grid-template-columns:42% 58%; }
 .contact-copy { padding:80px 4.5vw; background:var(--blue); color:#17212b; }
 .contact-copy h1 { margin-bottom:28px; }
@@ -429,7 +444,6 @@ h1 {
 @media (max-width: 900px) {
   :root { --header-height: 94px; }
   .site-header { grid-template-columns:auto 1fr auto; padding:0 20px; }
-  .main-nav { gap:16px; }
   .brand { justify-self:center; }
   .brand-name { display:none; }
   .hero { grid-template-columns:1fr; padding:38px 20px 28px; }
@@ -464,8 +478,6 @@ h1 {
 @media (max-width: 620px) {
   :root { --header-height: 82px; }
   .site-header { padding:0 14px; }
-  .main-nav { gap:10px; }
-  .nav-link { font-size:10px; }
   .brand-mark { width:38px; height:38px; }
   .header-actions { gap:5px; }
   .icon-button { width:38px; height:38px; }

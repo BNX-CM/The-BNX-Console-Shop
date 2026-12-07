@@ -1,6 +1,9 @@
 const pageLinks = document.querySelectorAll('[data-page]');
 const pages = document.querySelectorAll('.page');
 const navLinks = document.querySelectorAll('.nav-link');
+const mainNav = document.querySelector('.main-nav');
+const menuToggle = document.querySelector('.menu-toggle');
+const siteHeader = document.querySelector('.site-header');
 const themeToggle = document.getElementById('theme-toggle');
 const toast = document.getElementById('toast');
 const listingDialog = document.getElementById('listing-dialog');
@@ -18,6 +21,38 @@ pageLinks.forEach((link) => {
     if (link.tagName === 'A') event.preventDefault();
     showPage(link.dataset.page);
   });
+});
+
+function closeMobileNav() {
+  siteHeader.classList.remove('menu-open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'Open navigation menu');
+}
+
+menuToggle.addEventListener('click', () => {
+  const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+  siteHeader.classList.toggle('menu-open', !isExpanded);
+  menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+  menuToggle.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
+});
+
+mainNav.addEventListener('click', (event) => {
+  if (event.target instanceof Element && event.target.closest('.nav-link')) closeMobileNav();
+});
+
+document.addEventListener('click', (event) => {
+  if (!mainNav.contains(event.target) && !menuToggle.contains(event.target)) closeMobileNav();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    closeMobileNav();
+    menuToggle.focus();
+  }
+});
+
+window.matchMedia('(min-width: 1201px)').addEventListener('change', (event) => {
+  if (event.matches) closeMobileNav();
 });
 
 const savedTheme = localStorage.getItem('bnx-theme');
