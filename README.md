@@ -12,6 +12,8 @@ python3 -m http.server 4173
 
 Open `http://127.0.0.1:4173`.
 
+`index.html` is the customer-facing storefront without shop-management or appearance-customization controls. For local administration, open `http://127.0.0.1:4173/admin.html`; it uses `admin.js` to keep the full set of tools available.
+
 Public listings are loaded from `data/listings.json`. To publish a listing change, edit that file in the GitHub repository and commit the change; GitHub Pages will redeploy the updated site. Photos referenced by listings should be committed inside the repository, for example under `images/consoles/`.
 
-The optional **Shop Settings** tools remain local-only browser tools for previewing changes. They do not write back to GitHub and are not the publishing source.
+Changes made with **Shop Settings** are saved in that browser only. They do not write back to GitHub and are not the publishing source.
