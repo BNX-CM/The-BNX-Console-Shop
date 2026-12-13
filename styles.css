@@ -10,6 +10,7 @@
   --sparkle-white: #ffffff;
   --sparkle-opacity: .55;
   --sparkle-speed: 18s;
+  --status-out-of-stock: #b42318;
   --header-height: 112px;
 }
 
@@ -21,6 +22,7 @@
   --blue: #89c7eb;
   --blue-strong: #68b5df;
   --line: #464d51;
+  --status-out-of-stock: #ff8a80;
 }
 
 * { box-sizing: border-box; }
@@ -326,6 +328,7 @@ h1 {
 .listing-content { flex:1; display:flex; flex-direction:column; padding:22px; }
 .listing-meta { display:flex; justify-content:space-between; color:var(--muted); font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
 .listing-meta span:last-child { color:#4d986d; }
+.listing-meta span:last-child.is-out-of-stock { color:var(--status-out-of-stock); }
 .listing-content h2 { margin:16px 0 8px; font-family:Georgia, serif; font-size:28px; }
 .listing-content p { margin:0; color:var(--muted); font-size:14px; }
 .listing-footer { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:18px; border-top:1px solid var(--line); }

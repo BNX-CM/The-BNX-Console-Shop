@@ -198,6 +198,12 @@ function getListingUrl(productId, listings) {
   }
 }
 
+function setListingStatus(statusElement, value) {
+  const status = String(value);
+  statusElement.textContent = status;
+  statusElement.classList.toggle('is-out-of-stock', status.toLowerCase() === 'out of stock');
+}
+
 function createListingCard(listing) {
   const card = document.createElement('article');
   card.className = 'listing-card';
@@ -230,7 +236,7 @@ function createListingCard(listing) {
   const category = document.createElement('span');
   category.textContent = listing.category;
   const status = document.createElement('span');
-  status.textContent = listing.status;
+  setListingStatus(status, listing.status);
   meta.append(category, status);
 
   const name = document.createElement('h2');

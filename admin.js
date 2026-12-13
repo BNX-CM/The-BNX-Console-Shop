@@ -391,6 +391,12 @@ function updateListingPrice(card, amount) {
   }
 }
 
+function setListingStatus(statusElement, value) {
+  const status = String(value);
+  statusElement.textContent = status;
+  statusElement.classList.toggle('is-out-of-stock', status.toLowerCase() === 'out of stock');
+}
+
 function createCustomListingCard(listing) {
   const card = document.createElement('article');
   card.className = 'listing-card';
@@ -424,7 +430,7 @@ function createCustomListingCard(listing) {
   const category = document.createElement('span');
   category.textContent = listing.category;
   const status = document.createElement('span');
-  status.textContent = listing.status;
+  setListingStatus(status, listing.status);
   meta.append(category, status);
 
   const name = document.createElement('h2');
@@ -468,7 +474,7 @@ document.querySelectorAll('.listing-card').forEach((card) => {
   card.dataset.category = category;
   card.querySelector('.listing-meta span:first-child').textContent = category;
   const status = savedStatuses[productId] || card.querySelector('.listing-meta span:last-child').textContent;
-  card.querySelector('.listing-meta span:last-child').textContent = status;
+  setListingStatus(card.querySelector('.listing-meta span:last-child'), status);
 });
 
 customListings
@@ -710,7 +716,7 @@ listingSettings.addEventListener('change', (event) => {
   if (input.dataset.setting === 'status') {
     const status = input.value;
     const listing = customListings.find((item) => item.id === row.dataset.productId);
-    card.querySelector('.listing-meta span:last-child').textContent = status;
+    setListingStatus(card.querySelector('.listing-meta span:last-child'), status);
     if (listing) {
       listing.status = status;
       saveStoredData('bnx-custom-listings', customListings);
