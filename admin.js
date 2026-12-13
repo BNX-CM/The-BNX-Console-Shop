@@ -636,7 +636,7 @@ function renderListingSettings() {
     const statusSelect = document.createElement('select');
     statusSelect.id = statusLabel.htmlFor;
     statusSelect.dataset.setting = 'status';
-    ['In stock', 'Made to order', 'Sold / unavailable'].forEach((status) => {
+    ['In stock', 'Made to order', 'Out of stock', 'Sold / unavailable'].forEach((status) => {
       const option = document.createElement('option');
       option.value = status;
       option.textContent = status;
